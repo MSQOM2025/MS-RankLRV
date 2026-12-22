@@ -248,7 +248,7 @@ plot(dates_all, ret, type = "l", col = "gray45", lwd = 0.55,
 abline(h = 0, col = "gray80", lty = 3)
 if (length(cp_ms) > 0L) {
   abline(v = dates_all[cp_ms], col = "firebrick3", lwd = 1.6, lty = 2)
-  yl <- par("usr")[4] * 0.72
+  yl <- par("usr")[4] * 0.62
   for (j in seq_along(cp_ms)) {
     text(dates_all[cp_ms[j]], yl,
          labels = sprintf("%s\n(r=%d)", format(dates_all[cp_ms[j]], "%Y-%m-%d"), md_ms[j]),
@@ -258,6 +258,7 @@ if (length(cp_ms) > 0L) {
 
 roll_iqr_idx <- seq(250L, N_real, by = 10L)
 roll_iqr <- vapply(roll_iqr_idx, function(ii) stats::IQR(ret[(ii - 249L):ii]), numeric(1))
+par(mar = c(4.2, 4.2, 2.2, 1.2))
 plot(dates_all[roll_iqr_idx], roll_iqr, type = "l", col = "steelblue4", lwd = 1.5,
      xlab = "Date", ylab = "250-Day Rolling IQR (%)",
      main = "250-Day Rolling Interquartile Range Across Detected Regimes")
